@@ -18,6 +18,7 @@ build:
     - snmpsim-record-commands = snmpsim.commands.cmd2rec:main
     - snmpsim-command-responder = snmpsim.commands.responder:main
     - snmpsim-command-responder-lite = snmpsim.commands.responder_lite:main
+    - snmpsim-lint-records = snmpsim.commands.lint:main
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
@@ -29,7 +30,7 @@ requirements:
   run:
     - python >={{ python_min }}
     - pysmi >=1.6.2,<2.0.0
-    - pysnmp >=7.1.26,<8.0.0
+    - pysnmp >=7.1.35,<8.0.0
 
 test:
   imports:
@@ -45,6 +46,7 @@ test:
     - snmpsim-record-commands -h
     - snmpsim-command-responder --version
     - snmpsim-command-responder-lite --version
+    - snmpsim-lint-records -h
 
 about:
   home: https://www.pysnmp.com/snmpsim/
